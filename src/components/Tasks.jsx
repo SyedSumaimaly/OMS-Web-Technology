@@ -15,7 +15,6 @@ export default function Tasks({ tasks, employees, role, contextEmployeeId, onRef
 
   const handleCreateTask = async (e) => {
     e.preventDefault();
-    // Admin check backend pe bhi hona chahiye, lekin frontend pe humne button hata diya
     if (role !== 'admin') return; 
     
     await addDoc(collection(db, "tasks"), { title, employeeId: assignedTo, dueDate, status: 'pending', createdAt: new Date() });
@@ -86,7 +85,6 @@ export default function Tasks({ tasks, employees, role, contextEmployeeId, onRef
         </div>
       </div>
 
-      {/* Modal - Sirf Admin ke liye hai, lekin security ke liye yahan bhi condition lga di */}
       {role === 'admin' && isModalOpen && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <form onSubmit={handleCreateTask} className="bg-[#141B2D] p-8 rounded-3xl w-full max-w-sm border border-slate-700 shadow-2xl space-y-4">

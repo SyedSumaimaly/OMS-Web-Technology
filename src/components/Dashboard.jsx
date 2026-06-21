@@ -1,7 +1,6 @@
 import React from 'react';
 
 export default function Dashboard({ employees, tasks }) {
-  // Analytical processing metrics calculations
   const totalEmployees = employees?.length || 0;
   const activeTasks = tasks?.length || 0;
   
@@ -9,7 +8,7 @@ export default function Dashboard({ employees, tasks }) {
   const pendingTasks = tasks?.filter(t => t.status === 'pending').length || 0;
   const inProgressTasks = tasks?.filter(t => t.status === 'in-progress').length || 0;
   
-  // Calculate system execution productivity rate
+  // productivity rate
   const productivityRate = activeTasks ? Math.round((completedTasks / activeTasks) * 100) : 0;
 
   return (
